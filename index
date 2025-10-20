@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Redirecting...</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+/*
+  Simple GitHub Pages shortlink redirector.
+  Use like: https://yourusername.github.io/s/?go=example
+*/
+const map = {
+  "da": "https://example.com/long/and/ugly/link",
+  "das": "https://another-long-link.com",
+  "petition": "https://www.change.org/somepetition",
+  "join": "https://linktr.ee/yourcampaign",
+};
+
+const params = new URLSearchParams(location.search);
+const key = params.get('go');
+const target = key && map[key];
+
+if (target) {
+  window.location.replace(target);
+} else {
+  document.body.innerHTML = `<h1>Link not found</h1>
+  <p>No link mapped for key <code>${key || '(none)'}</code>.</p>`;
+}
+</script>
+</head>
+<body>
+<noscript>This redirector requires JavaScript.</noscript>
+</body>
+</html>
